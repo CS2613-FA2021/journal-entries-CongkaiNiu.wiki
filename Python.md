@@ -3,6 +3,7 @@ Welcome to the journal-entries-CongkaiNiu wiki!
 Python is a scripting language that combines interpretation, compilation, interactivity, and object-oriented.And python is designed to be very readable, and it has a more distinctive grammatical structure than other languages.
 
 #Features of Python
+
 1.Easy to learn
 2.free
 3.open source 
@@ -42,12 +43,13 @@ c = 100.0
 6.<=：Less than or equal to
 
 ##Assignment operator
-1.=	：c = a + b Assign the result of a + b to c
-2.+=	：c += a Equivalent to c = c + a
-3.-=	：c -= a Equivalent to c = c - a
-4.*=	：c *= a Equivalent to c = c * a
-5./=	：c /= a Equivalent to c = c / a
-6.%=	：c %= a Equivalent to c = c % a
-7.**=	：c **= a Equivalent to c = c ** a
-8.//=	：c //= a Equivalent to c = c // a
+
+ 1.=	：c = a + b Assign the result of a + b to c
+ 2.+=	：c += a Equivalent to c = c + a
+ 3.-=	：c -= a Equivalent to c = c - a
+ 4.*=	：c *= a Equivalent to c = c * a
+ 5./=	：c /= a Equivalent to c = c / a
+ 6.%=	：c %= a Equivalent to c = c % a
+ 7.**=	：c **= a Equivalent to c = c ** a
+ 8.//=	：c //= a Equivalent to c = c // a
 
