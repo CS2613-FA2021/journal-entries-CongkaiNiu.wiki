@@ -56,3 +56,61 @@ c = 100.0
  7. **=	：c **= a Equivalent to c = c ** a
  8. //=	：c //= a Equivalent to c = c // a
 
+
+# Conditional statements
+```
+if Analyzing conditions 1:
+   Execute statement 1……
+elif Analyzing conditions 2:
+   Execute statement 2……
+elif Analyzing conditions 3:
+   Execute statement 3……
+else:
+    Execute statement 4……
+```
+# Loop
+## For loop
+```
+for iterating_var in sequence:
+   statements(s)
+```
+## While loop
+```
+while  Analyzing conditions (condition)：
+     Execute statement (statements)……
+```
+## break and continue
+1. break:The interrupt statement terminates the loop statement, that is, there is no error condition in the loop condition or the sequence has not been completely restored, and the execution of the loop statement will also stop.
+2. continue: The continue statement is used to tell Python to skip the remaining statements in the current loop, and then continue to the next loop.
+
+# Object-oriented
+Python has been an object-oriented language since the beginning of its design. Because of this, it is easy to create a class and object in Python.
+## Introduction to Object-Oriented Technology
+1. Class: Used to describe a collection of objects with the same properties and methods. It defines the attributes and methods common to each object in 
+  the collection. Objects are instances of classes.
+2. Method: The function defined in the class.
+3. Class variables: Class variables are common in the entire instantiated object. Class variables are defined in the class and outside the function body. 4. Class variables are usually not used as instance variables.
+5. Data members: class variables or instance variables are used to process data related to the class and its instance objects.
+6. Method rewriting: If the method inherited from the parent class cannot meet the needs of the child class, it can be rewritten. This process is called 
+   method override, also known as method rewriting.
+7. Local variable: The variable defined in the method only acts on the class of the current instance.
+8. Instance variable: In the declaration of a class, attributes are represented by variables. This kind of variable is called an instance variable, and 
+   an instance variable is a variable modified with self.
+9. Inheritance: That is, a derived class inherits the fields and methods of the base class. Inheritance also allows an object of a derived class to be 
+   treated as a base class object. For example, there is such a design: a Dog type object derives from the Animal class, which simulates an "is-a" 
+   relationship (example diagram, Dog is an Animal).
+10. Instantiation: Create an instance of a class, a specific object of the class.
+11. Object: An instance of a data structure defined by a class. The object includes two data members (class variables and instance variables) and 
+    methods.
+# Standard library overview
+1. Operating system interface：import os
+2. Command line parameters: import glob
+3. Regular string matching: import re
+4. Math :import math
+5. Random:  import random
+6. Access the internet : from urllib.request import urlopen
+7. Date and time: from datetime import date
+8. data compression: import zlib
+9. Performance measurement: from timeit import Timer
+
+
