@@ -113,4 +113,62 @@ Python has been an object-oriented language since the beginning of its design. B
 8. data compression: import zlib
 9. Performance measurement: from timeit import Timer
 
+# Classes and objects
+Python is an object-oriented programming language.Almost everything in Python is an object, with attributes and methods.
+## Create class
+```
+class FClass:
+  x = 5
+```
+## Create object
+```
+p1 = FClass()
+print(p1.x)
+```
+## __init__()Function
+All classes have a function called __init__(), which is always executed when the class is started.Use the __init__() function to assign values ​​to object properties, or other operations that need to be performed when the object is created.
+
+```
+class S:
+  def __init__(self, n, a):
+    self.n= n
+    self.a= a
+
+p1 = s("Bill", 63)
+
+print(p1.n)
+print(p1.a)
+```
+
+# Python inheritance
+Inheritance allows us to define a class that inherits all the methods and properties of another class.
+## Create a parent class
+Any class can be a parent class, so the syntax is the same as creating any other class
+```
+class Person:
+  def __init__(self, fname, lname):
+    self.f= fname
+    self.l= lname
+
+  def p(self):
+    print(self.f, self.l)
+
+x = Person("Kai", "Niu")
+x.p()
+```
+## Create subclass
+```
+class Student(Person):
+  pass
+```
+If you don't want to add any other attributes or methods to this class, use the pass keyword.
+Now, the Student class has the same properties and methods as the Person class.
+
+## super()
+Make the child class inherit all methods and properties from its parent.
+```
+class Student(Person):
+  def __init__(self, fname, lname):
+    super().__init__(fname, lname)
+```
 
