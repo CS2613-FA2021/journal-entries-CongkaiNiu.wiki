@@ -33,7 +33,7 @@ Note: JavaScript has ***dynamic typing***. This means that the same variable can
 2. ===: equal value and type
 3. !=: not equal
 4. !==: not equal value or not equal type
-5. &gt: bigger
+5. &gt;: bigger
 6. <: smaller
 7. &gt;=: bigger or equal
 8. <=: small or equal
@@ -53,8 +53,8 @@ Note: JavaScript has ***dynamic typing***. This means that the same variable can
 3. ~: negation	
 4. ^: XOR	
 5. <<:	Zero padding left shift	
-6. &gt&gt: Signed right shift
-7. &gt&gt&gt: Zero padding right shift
+6. &gt;&gt;: Signed right shift
+7. &gt;&gt;&gt;: Zero padding right shift
 ## Variables
 1. Variables must start with a letter
 2. Variables can also start with a symbol
