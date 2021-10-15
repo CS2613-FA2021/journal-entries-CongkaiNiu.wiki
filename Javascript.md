@@ -204,6 +204,7 @@ switch(expression) {
 } 
 ```
 ```
+//Example
  var i ="9"; 
     
      switch (i)  
