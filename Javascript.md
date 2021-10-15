@@ -116,3 +116,108 @@ function myFunction()
     return x;
 }
 ```
+```
+function myFunction()
+{
+    var x=5;
+    return x;
+}
+```
+## Loop
+### For Loop
+```
+/*
+Format:
+sentense 1:Execute before the loop (code block) starts.
+
+sentense 2 :Define the conditions under which to run a loop
+
+sentense 3 :It is executed after each execution of the loop
+
+*/
+for (sentense 1; sentense2; sentense3) {
+    Execute
+}
+```
+```
+//Example
+for (i = 0, len = a.length, b = ""; i < len; i++) { 
+    b+= a[i];
+}
+```
+
+### While Loop
+```
+/*
+Format
+*/
+while (condition) {
+    Execute
+}
+```
+```
+//Example
+while (i < 10) {
+    text +=  i;
+    i++;
+}
+```
+## If..Else  statements
+Used to perform different actions based on different conditions.
+```
+/*
+Format
+*/
+if (condition 1) {
+    Executed when condition 1 is true
+} else if (condition 2) {
+    Executed when condition 1 is false and condition 2 is true
+ } else {
+    Executed when condition 1 and condition 2 are both false
+}
+```
+```
+//Example
+if (a< 10) {
+    b= "Smaller";
+ } else if (a< 10) {
+    b= "Bigger";
+ } else {
+    b= "Equal";
+ } 
+```
+## Switch Statements
+Used to perform different actions based on different conditions.
+```
+/*
+Format
+*/
+switch(expression) {
+     case n:
+        Code
+        break;
+     case n:
+        Code
+        break;
+     default:
+        Default code
+} 
+```
+```
+ var i ="9"; 
+    
+     switch (i)  
+     { 
+        case 0: 
+           text= "i is zero." ; 
+            break ; 
+        case 1: 
+            text= "i is one."; 
+            break ; 
+        case 2: 
+           text= "i is two." ; 
+            break ; 
+        default : 
+            text="i is greater than 2." ; 
+     }
+```
