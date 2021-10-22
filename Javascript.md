@@ -222,3 +222,54 @@ switch(expression) {
             text="i is greater than 2." ; 
      }
 ```
+
+# Supporting Paradigms
+Similar to C + + and other languages, JS supports multi paradigm programming. We often mix these paradigms to complete some large web projects.
+## Imperative JavaScript
+It is simply to complete the task from top to bottom. The daily account process coding style.
+```
+function task(nums) {
+    var i, sum=0, squares = [];
+ 
+    for (i=0; i<nums.length; i++) {
+        squares.push(nums[i]*nums[i]);
+    }
+ 
+    for (i=0; i<squares.length; i++) {
+        sum += squares[i];
+    }
+ 
+    return sum;
+}
+ 
+console.log(task([2,4,6])); 
+```
+## Object-Oriented JavaScript
+The core idea of object-oriented is to abstract the task into the data and operation of an object. These abstract objects can facilitate the reuse of interface or implementation and access control. Because there is no concept of interface in JS, it can only be the reuse of function implementation.
+```
+(function() {
+  "use strict";
+  var Task = function(nums) {
+    this.nums = nums;
+  };
+ 
+  Task.prototype.square = function() {
+    var squares = [];
+    for (var i=0; i<this.nums.length; i++) {
+        squares.push(this.nums[i]*this.nums[i]);
+    }
+    return squares;
+  };
+  Task.prototype.sum = function(arr) {
+    var res = 0;
+    for (var i=0; i<arr.length; i++) {
+        res += arr[i];
+    }
+    return res;
+  };
+ 
+  var t = new Task([2,4,6]);
+  console.log(t.sum(t.square()));
+}()); 
+```
+# Data Structures and Libraries
