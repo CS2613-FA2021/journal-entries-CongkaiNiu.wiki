@@ -538,7 +538,60 @@ JS engine is mainly responsible for converting JS code into machine code that ca
 
 ## JS Engine
 JS engine mainly analyzes the morphology and syntax of JS code, and compiles the code into executable machine code through the compiler for the computer to execute.
+![JSEngine](https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-user-assets/2018/1/16/160fcd26feb7b02b~tplv-t2oaga2asx-watermark.awebp)
+
 ```JavaScript
 //Example
+function foo () {
+  var x; // local variables
+  var y; // captured variable, bar中引用了y
+
+  function bar () {
+  // bar 中的context会capture变量y
+    use(y);
+  }
+
+  return bar;
+}
+
 
 ```
+Just like the JVM virtual machine, the JS engine also has the concepts of memory heap and call stack.
+
+1. Stack. The place used to store method calls and basic data types are also stored in the stack and will be automatically destroyed as the method call ends (in stack -- > after method call -- > out of stack).
+
+2. Stack. The memory space allocated to objects in the JS engine is placed in the heap. For example, VAR foo = {Name: 'foo'}, the object pointed to by this foo is stored in the heap
+
+## Run Time
+JS can call the APIs provided by the browser in the browser. These interfaces are not provided by the V8 engine, but exist in the browser. These related external interfaces can be called by JS at runtime, which are called runtime.In node.js, the APIs provided by various libraries of node can also be called runtime.
+![RunTime](https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-user-assets/2018/1/16/160fcd26fb5bb968~tplv-t2oaga2asx-watermark.awebp)
+
+## Call Stack
+JS is designed to run as a single thread, because JS is mainly used to realize many interactive operations. Therefore, JS has been a single thread since its birth, and the main thread is used for interface related rendering operations. If there is a blockage, the browser will get stuck.
+
+If a recursive call has no termination condition and is an endless loop, it will cause the call stack to overflow due to insufficient memory:
+```JavaScript
+//Example
+function foo() {
+    foo();
+}
+foo();
+
+```
+## Event Loop & Call Back
+Event loop does only one thing and is responsible for listening to call stack and callback queue. When the call stack in the call stack becomes empty after running, the event loop will put the first event (actually the callback function) in the callback queue into the call stack and execute it, and then continue to cycle this operation.
+
+![CallBack](https://p1-jj.byteimg.com/tos-cn-i-t2oaga2asx/gold-user-assets/2018/1/16/160fcd26f8023a85~tplv-t2oaga2asx-watermark.awebp)
+
+# Reference
+1. https://www.educative.io/blog/javascript-data-structures
+2. https://stackoverflow.com/questions/5909452/javascript-data-structures-library
+3. https://www.runoob.com/js/js-libraries.html
+4. https://www.w3school.com.cn/js/index.asp
+5. https://zhuanlan.zhihu.com/p/67764930
+6. https://juejin.cn/post/6844903551009816589
+7. https://ageek.dev/js-paradigms
+8. https://dev.to/alamin__yusuf/paradigms-in-javascript-1m31
+9. https://blog.fundebug.com/2019/08/12/8-common-data-structure-and-javascript-implementation/
+10. https://blog.bitsrc.io/javascript-under-the-hood-632ccae06b27
+11. http://www.senktec.com/2013/09/javascript-ruby-coffeescript/
