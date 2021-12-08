@@ -236,6 +236,99 @@ a = [ 1 2 3 ; 4 5 6; 7 8 9];
 new_mat = a([2,3,2,3],:)
 ```
 
+# Supported Paradigms
+Matlab supports object-oriented programming, functional programming,Imperative programming.
+
+## Object-oriented programming
+Object-oriented programming (OOP) allows you to group the solver’s configuration parameters (properties) with its functions (methods) into a single definition, or class. Everything a user will need to properly execute this solver is defined in this class.
+```MatLab
+classdef mydate
+   % write a description of the class here.
+       properties
+       % define the properties of the class here, (like fields of a struct)
+           minute = 0;
+           hour;
+           day;
+           month;
+           year;
+       end
+       methods
+       % methods, including the constructor are defined in this block
+           function obj = mydate(minute,hour,day,month,year)
+           % class constructor
+               if(nargin > 0)
+                 obj.minute = minute;
+                 obj.hour   = hour;
+                 obj.day    = day;
+                 obj.month  = month;
+                 obj.year   = year;
+               end
+           end
+           function obj = rollDay(obj,numdays)
+               obj.day = obj.day + numdays;
+           end
+       end
+   end
+
+```
+## Functional programming
+They're nice and compact and almost invisible in their simplicity. Plus, if I can write an anonymous function to do something, I don't need to write a .m file, and that can save me from file clutter on larger projects and from having to send someone a dozen files instead of sending one clean script.
+```MatLab
+% First, calculate a state transition matrix that represents a harmonic
+% oscillator with damping.
+Phi = expm(0.5*[0 1; -1 -0.2]);
+
+% Now create the loop.
+x   = loop({[1; 0], 1}, ...                  % Initial state
+           @(x,k) k <= 100, ...              % While k <= 100
+           @(x,k) {[x, Phi * x(:, end)], ... %   Update x
+                   k + 1}, ...               %   Update k
+           @(x,k) x);                        % End, return x
+
+% Create a plot function.
+plot_it = @(n, x, y, t) {subplot(2, 1, n), ...            % Select subplot.
+                         plot(x), ...                     % Plot the data.
+                         iif(nargin==4, @() title(t), ... % If there's a
+                             true,        []), ...        % title, add it.
+                         ylabel(y), ...                   % Label y
+                         xlabel('Time (s)')};             % and x axes.
+
+% Plot the result.
+plot_it(1, x(1, :), 'Position (m)', 'Harmonic Oscillator');
+plot_it(2, x(2, :), 'Velocity (m/s)');
+```
+## Imperative programming
+It commands the machine how to process a thing to achieve the results you want, but it can only execute user commands unconditionally without making changes. It will tell the program step by step how to run, and it makes the code more refined and more refined. Rigorous and easier to understand.
+
+# Under the Hood
+## Simulink
+Simulink is integrated with MATLAB, a simulation and model-based design environment for dynamic and embedded systems. Simulink, also developed by MathWorks, is a data flow graphical programming language tool for modeling, simulating and analyzing multi-domain dynamic systems. It is basically a graphical block diagram drawing tool with a customizable block library set.
+###  Simulink support:
+1. System level design
+2. simulation
+3. Automatic code generation
+4. Embedded system testing and verification
+### Special notes
+1. Stateflow allows the development of state machines and flowcharts.
+2. Simulink Coder allows the generation of C source code for automatic real-time implementation of the system.
+3. xPC Target and x86-based real-time systems provide an environment for real-time simulation and testing of Simulink and Stateflow models on physical systems.
+4. Embedded Coder supports specific embedded targets.
+5. HDL Coder allows automatic generation of synthesizable VHDL and Verilog.
+6. SimEvents provides a graphical component library for modeling the queuing system.
+
+## Octave
+Most MATLAB programs run in Octave, but some Octave programs may not run in MATLAB because Octave allows certain syntax that MATLAB cannot use.
+```MatLab
+[x,y] = meshgrid(-2:.2:2);
+g = x .* exp(-x.^2 - y.^2);
+surf(x, y, g)
+print -deps graph.eps
+```
+
 # Reference
 1. https://www.cainiaojc.com/matlab/matlab-matrics.html
 2. https://www.w3cschool.cn/matlab/matlab-o7xk28j0.html
+3. https://www.mathworks.com/company/newsletters/articles/introduction-to-object-oriented-programming-in-matlab.html
+4. https://www.cs.ubc.ca/~murphyk/Software/matlabTutorial/html/objectOriented.html#25
+5. https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/39735/versions/4/previews/html/functional_programming_examples.html
+6. https://zhuanlan.zhihu.com/p/34445114
